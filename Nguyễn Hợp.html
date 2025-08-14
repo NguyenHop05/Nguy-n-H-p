@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>💖 Happy Birthday Em Yêu 💖</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600&family=Pacifico&display=swap');
+
+  :root{
+    --overlay: rgba(0,0,0,0); /* chỉnh đậm/nhạt nền: 0.15 (nhạt) → 0.4 (đậm) */
+  }
+
+  html, body {
+    height: 100%;
+    margin: 0;
+  }
+
+  body {
+    background:
+      linear-gradient(0deg, var(--overlay), var(--overlay)),
+      url("IMAGE/1.jpg") center center / cover fixed no-repeat;
+    color: #000000;
+    font-family: 'Fira Code', monospace;
+    text-align: center;
+  }
+
+  header {
+    padding-top: 28px;
+  }
+
+  h1 {
+    font-family: 'Pacifico', cursive;
+    font-size: 2.6rem;
+    margin: 0;
+    color: #ff99cc;
+    text-shadow: 0 0 10px #ff66b2, 0 0 22px #ff3399;
+    position: relative;
+    z-index: 2;
+  }
+
+  .wrap {
+    max-width: 900px;
+    margin: 28px auto 18px;
+    padding: 20px;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 18px;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 10px 35px rgba(0,0,0,0.25);
+    position: relative;
+    z-index: 2;
+  }
+
+  #code-box {
+    text-align: left;
+    white-space: pre-wrap;
+    line-height: 1.6;
+    font-size: 15px;
+    min-height: 180px;
+  }
+
+  .controls {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    margin: 16px 0 6px;
+    flex-wrap: wrap;
+  }
+
+  button {
+    padding: 10px 20px;
+    font-size: 1rem;
+    border-radius: 999px;
+    border: none;
+    background: #ff66b2;
+    color: white;
+    cursor: pointer;
+    transition: transform .15s ease, box-shadow .15s ease, background .2s;
+  }
+  button:hover { background: #ff3385; transform: translateY(-1px); box-shadow: 0 8px 18px rgba(255,51,133,0.35); }
+  button:active { transform: translateY(0); }
+
+  #special-message {
+    display: none;
+    margin: 14px auto 4px;
+    max-width: 900px;
+    padding: 18px 16px;
+    background: rgba(255,255,255,0.10);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 16px;
+    line-height: 1.7;
+    animation: fadeIn .9s ease both;
+  }
+  @keyframes fadeIn { from{opacity:0; transform: translateY(6px);} to{opacity:1; transform: translateY(0);} }
+
+  /* Hearts */
+  .heart {
+    position: fixed;
+    top: -10px;
+    font-size: 18px;
+    color: #ff66b2;
+    animation: fall linear forwards;
+    opacity: 0.9;
+    z-index: 1;
+    pointer-events: none;
+  }
+  @keyframes fall {
+    to { transform: translateY(110vh); opacity: 0; }
+  }
+
+  /* Fireworks Canvas */
+  #fw-canvas{
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 3;
+  }
+
+  /* Tiny footer hint */
+  .hint{
+    opacity:.7; font-size:12px; margin: 6px 0 18px;
+  }
+</style>
+</head>
+<body>
+  <canvas id="fw-canvas"></canvas>
+
+  <header>
+    <h1>💖 Happy Birthday Em Yêu 💖</h1>
+  </header>
+
+  <div class="wrap">
+    <div id="code-box"></div>
+    <div class="controls">
+      <button id="giftBtn">🎁 Mở quà</button>
+      <button id="musicBtn">🎵 Bật/Tắt nhạc</button>
+    </div>
+    <div class="hint">Gợi ý: nếu nền hơi đậm, mở file và giảm <code>--overlay</code> xuống 0.20 hoặc 0.18.</div>
+  </div>
+
+  <div id="special-message"></div>
+
+  <!-- Nguồn text thuần để gõ (an toàn, không lỗi backtick) -->
+  <script type="text/plain" id="code-source">
+const ny = "Em yêu ❤️";
+const myHeart = {
+  owner: ny,
+  beatsFor: ny,
+  reasonToSmile: ny,
+  forever: true
+};
+
+function happyBirthday(love) {
+  return `
+🎂 Happy Birthday ${ny}! 🎂
+
+Trong mã nguồn cuộc đời anh,
+em là hằng số không thể thay đổi — const forever = ${ny};
+
+Anh commit trái tim mình cho em,
+push mọi yêu thương lên repository "ChungTa",
+và chẳng bao giờ rollback về những ngày chưa có em.
+
+Chúc em tuổi mới:
+- Bình an trong từng sớm mai ☀️
+- Sức khỏe vững vàng 💪
+- Ước mơ nở rộ như pháo hoa đêm nay ✨
+- Và luôn ở trong vòng lặp vô hạn của trái tim anh ♾️
+
+I love you more than any algorithm can calculate. 💕
+  `;
+}
+
+console.log(happyBirthday(ny));
+  </script>
+
+  <!-- Khối lời chúc sâu đậm khi mở quà -->
+  <script type="text/plain" id="blessing">
+Chúc mừng sinh nhật em 🎂✨
+
+Cảm ơn em đã bước vào đời anh như một ánh đèn ấm, dịu dàng mà kiên định.
+Mỗi ngày có em đều đáng nhớ — không phải vì mọi thứ hoàn hảo,
+mà vì chúng ta chọn cùng nhau tốt lên.
+
+Tuổi mới chúc em:
+• Luôn khỏe mạnh và bình yên
+• Mỉm cười nhiều hơn, lo ít lại
+• Những điều em ước, trời thương mà đủ
+• Và nếu có mệt, tựa vào vai anh một chút
+
+Hôm nay là của em, còn những ngày sau cứ để anh lo.
+Yêu em rất nhiều. ❤️
+  </script>
+
+  <!-- Nhạc YouTube: sẽ nạp khi bấm Mở quà để đảm bảo trình duyệt cho phép phát -->
+  <div id="yt-slot" style="width:0;height:0;overflow:hidden;"></div>
+
+<script>
+/* ===== Typewriter from text/plain (chắc chắn không lỗi ký tự/backtick) ===== */
+(function(){
+  const src = document.getElementById('code-source').textContent;
+  const box = document.getElementById('code-box');
+  const SPEED = 22; // ms/char
+  let i = 0;
+  function type() {
+    if (i < src.length) {
+      box.textContent += src.charAt(i++);
+      setTimeout(type, SPEED);
+    }
+  }
+  type();
+})();
+
+/* ===== Hearts rain ===== */
+function createHeart() {
+  const heart = document.createElement("div");
+  heart.className = "heart";
+  heart.innerHTML = "💖";
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.fontSize = (Math.random() * 16 + 12) + "px";
+  heart.style.animationDuration = (Math.random() * 3 + 3) + "s";
+  document.body.appendChild(heart);
+  setTimeout(() => heart.remove(), 7000);
+}
+let heartInterval = setInterval(createHeart, 260);
+
+/* ===== Simple fireworks on canvas ===== */
+(function(){
+  const canvas = document.getElementById('fw-canvas');
+  const ctx = canvas.getContext('2d');
+  let W, H, particles = [], running = false, raf;
+
+  function resize(){
+    W = canvas.width = window.innerWidth;
+    H = canvas.height = window.innerHeight;
+  }
+  window.addEventListener('resize', resize);
+  resize();
+
+  function Particle(x, y, ang, spd, life){
+    this.x = x; this.y = y;
+    this.vx = Math.cos(ang) * spd;
+    this.vy = Math.sin(ang) * spd;
+    this.life = life; this.alpha = 1;
+  }
+  Particle.prototype.update = function(){
+    this.x += this.vx;
+    this.y += this.vy;
+    this.vy += 0.02; // gravity
+    this.life -= 1;
+    this.alpha = Math.max(0, this.life / 60);
+  };
+
+  function burst(x, y){
+    const count = 80 + Math.floor(Math.random()*40);
+    for(let i=0;i<count;i++){
+      const ang = Math.random()*Math.PI*2;
+      const spd = Math.random()*3 + 2;
+      const p = new Particle(x, y, ang, spd, 60 + Math.random()*20);
+      particles.push(p);
+    }
+  }
+
+  function loop(){
+    ctx.clearRect(0,0,W,H);
+    // slight fade trail
+    ctx.fillStyle = "rgba(0,0,0,0.15)";
+    ctx.fillRect(0,0,W,H);
+
+    ctx.globalCompositeOperation = "lighter";
+    particles = particles.filter(p => p.life > 0);
+    for(const p of particles){
+      p.update();
+      ctx.globalAlpha = p.alpha;
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, 2, 0, Math.PI*2);
+      ctx.fillStyle = `hsl(${(p.x+p.y)%360},100%,60%)`;
+      ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+    raf = requestAnimationFrame(loop);
+  }
+
+  function startFireworks(){
+    if(running) return;
+    running = true;
+    let shots = 0;
+    loop();
+    const timer = setInterval(()=>{
+      burst(Math.random()*W*0.8 + W*0.1, Math.random()*H*0.5 + H*0.1);
+      if(++shots > 10){ // ~10 bursts
+        clearInterval(timer);
+        setTimeout(stopFireworks, 2500);
+      }
+    }, 300);
+  }
+
+  function stopFireworks(){
+    running = false;
+    cancelAnimationFrame(raf);
+    particles = [];
+    ctx.clearRect(0,0,W,H);
+  }
+
+  window.startFireworks = startFireworks;
+})();
+
+/* ===== Gift button: show blessing + start fireworks + play music ===== */
+const giftBtn = document.getElementById('giftBtn');
+const musicBtn = document.getElementById('musicBtn');
+const msgBox  = document.getElementById('special-message');
+const blessingText = document.getElementById('blessing').textContent.trim();
+let musicOn = false;
+
+function ensureYouTube(){
+  if (document.getElementById('yt-iframe')) return;
+  const slot = document.getElementById('yt-slot');
+  const iframe = document.createElement('iframe');
+  // Link bạn gửi: 8IlG3VgetoM
+  iframe.id = 'yt-iframe';
+  iframe.src = 'https://www.youtube.com/embed/8IlG3VgetoM?autoplay=1&loop=1&playlist=8IlG3VgetoM&controls=0&modestbranding=1';
+  iframe.setAttribute('allow', 'autoplay');
+  iframe.width = '0'; iframe.height = '0';
+  slot.appendChild(iframe);
+  musicOn = true;
+}
+
+giftBtn.addEventListener('click', ()=>{
+  // Show message
+  msgBox.style.display = 'block';
+  msgBox.textContent = ''; // type-in effect for blessing
+  let i=0; const SPEED=16;
+  (function typeBless(){
+    if(i < blessingText.length){
+      msgBox.textContent += blessingText.charAt(i++);
+      setTimeout(typeBless, SPEED);
+    }
+  })();
+
+  // fireworks + hearts boost
+  window.startFireworks();
+  for(let k=0;k<15;k++) setTimeout(createHeart, k*120);
+
+  // play music
+  ensureYouTube();
+});
+
+musicBtn.addEventListener('click', ()=>{
+  const iframe = document.getElementById('yt-iframe');
+  if(!iframe){ ensureYouTube(); return; }
+  // Toggle by swapping src (simple trick)
+  if(musicOn){
+    iframe.src = '';
+    musicOn = false;
+  }else{
+    iframe.src = 'https://www.youtube.com/embed/8IlG3VgetoM?autoplay=1&loop=1&playlist=8IlG3VgetoM&controls=0&modestbranding=1';
+    musicOn = true;
+  }
+});
+</script>
+</body>
+</html>
